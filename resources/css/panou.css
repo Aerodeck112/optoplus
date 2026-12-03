@@ -1218,3 +1218,8 @@ body.auth {
 .mode-box h3 { margin: 0 0 .5rem; font-size: 1rem; }
 td.up { color: #a4421c; } td.down { color: #1f7a4d; }
 .row--warn td { background: #fff7e6; }
+/* 1.0.28: cod QR pentru recenzii */
+.review-invite { display: flex; gap: 1rem; align-items: flex-start; flex-wrap: wrap; }
+.review-invite__qr { width: 132px; height: 132px; flex: 0 0 auto; background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 4px; }
+.review-invite__qr svg { width: 100%; height: 100%; display: block; }
+.review-invite > .stack { flex: 1 1 220px; }

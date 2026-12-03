@@ -35,7 +35,7 @@ class Order extends Model
     {
         return [
             'billing_address' => 'array', 'shipping_address' => 'array', 'prices_include_vat' => 'boolean',
-            'is_archived_import' => 'boolean', 'confirmed_at' => 'datetime', 'cancelled_at' => 'datetime',
+            'is_archived_import' => 'boolean', 'confirmed_at' => 'datetime', 'cancelled_at' => 'datetime', 'review_requested_at' => 'datetime',
             'analytics_purchase_sent_at' => 'datetime',
         ];
     }

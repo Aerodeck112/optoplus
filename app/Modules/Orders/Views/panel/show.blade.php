@@ -141,6 +141,29 @@
         </div>
 
         <div class="stack">
+            {{-- 1.0.28: invitația la recenzie: cod QR pentru fișa din colet și cererea pe email --}}
+            @if ($order->commercial_status !== 'anulata')
+            <x-panou.panel title="Recenzie de la client">
+                @php($reviewLink = app(\App\Modules\Reviews\Services\ReviewInvite::class)->link($order))
+                <div class="review-invite">
+                    <div class="review-invite__qr">{!! \App\Modules\Reviews\Services\ReviewInvite::qrSvg($reviewLink, 160) !!}</div>
+                    <div class="stack" style="gap:.4rem">
+                        <p class="small muted" style="margin:0">Clientul scanează codul (de pe fișa din colet) sau deschide linkul și lasă recenzii pentru ramele din comandă și despre magazin. Recenziile primesc „Cumpărare verificată” și apar pe site după ce le publicați (Clienți → Recenzii).</p>
+                        <code class="small" style="word-break:break-all">{{ $reviewLink }}</code>
+                        <div class="cluster" style="gap:.4rem">
+                            <a class="btn btn--small" href="{{ route('panou.reviews.card.order', $order->uuid) }}" target="_blank" rel="noopener">Tipărește fișa (A6)</a>
+                            <a class="btn btn--small" href="{{ route('panou.reviews.qr.order', $order->uuid) }}">Descarcă codul QR</a>
+                            @can('orders.manage')
+                            <form method="post" action="{{ route('panou.reviews.invite.send', $order->uuid) }}" data-confirm="Trimiteți clientului ({{ $order->email }}) emailul cu cererea de recenzie?">@csrf<button class="btn btn--small btn--primary">Trimite pe email</button></form>
+                            @endcan
+                        </div>
+                        @if ($order->review_requested_at)<span class="small muted">Cerere trimisă pe email: {{ $order->review_requested_at->format('d.m.Y H:i') }}</span>@endif
+                        @php($orderReviews = \App\Modules\Reviews\Models\Review::where('order_id', $order->id)->count())
+                        @if ($orderReviews)<span class="small">Recenzii primite pentru această comandă: <a href="{{ route('panou.reviews.index') }}">{{ $orderReviews }}</a></span>@endif
+                    </div>
+                </div>
+            </x-panou.panel>
+            @endif
             <x-panou.panel title="Client">
                 <p>{{ $order->billing_address['company'] ?? $order->billing_address['name'] ?? '—' }}@if($order->billing_address['tax_id'] ?? null)<br>CUI {{ $order->billing_address['tax_id'] }}@endif</p>
                 <p class="small">{{ $order->email }}<br>{{ $order->phone }}</p>

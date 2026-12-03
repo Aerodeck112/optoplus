@@ -2,6 +2,21 @@
 @section('title', 'Recenzii')
 @section('content')
     <x-panou.page-head title="Recenzii" sub="Recenziile lăsate de vizitatori pe produse și pe prima pagină (fără cont). Apar pe site doar după „Publică”. Respingeți doar spamul, limbajul jignitor, datele personale sau textele fără legătură cu produsul — nu recenziile negative (ar însemna să induceți clienții în eroare). „Cumpărare verificată” = emailul are o comandă cu acel produs." />
+    <x-panou.panel title="Cod QR pentru recenzii">
+        <div class="review-invite">
+            <div class="review-invite__qr">{!! \App\Modules\Reviews\Services\ReviewInvite::qrSvg(\App\Modules\Reviews\Services\ReviewInvite::generalLink(), 160) !!}</div>
+            <div class="stack" style="gap:.4rem">
+                <p class="small muted" style="margin:0"><strong>Pentru fiecare comandă</strong> folosiți codul din pagina comenzii (Comenzi → comanda → „Recenzie de la client”): clientul vede ramele comandate, iar recenziile primesc „Cumpărare verificată”. <strong>Codul de aici este general</strong> (fluturași, vitrină, cartea de vizită) și duce la pagina „Lăsați-ne o recenzie”.</p>
+                <code class="small">{{ \App\Modules\Reviews\Services\ReviewInvite::generalLink() }}</code>
+                <div class="cluster" style="gap:.4rem">
+                    @foreach (['ro' => 'română', 'hu' => 'maghiară', 'en' => 'engleză'] as $lc => $ln)
+                        <a class="btn btn--small" href="{{ route('panou.reviews.card.general', ['limba' => $lc]) }}" target="_blank" rel="noopener">Fișă în {{ $ln }}</a>
+                    @endforeach
+                    <a class="btn btn--small" href="{{ route('panou.reviews.qr.general') }}">Descarcă codul QR</a>
+                </div>
+            </div>
+        </div>
+    </x-panou.panel>
     <x-panou.panel :flush="true">
         <form class="filters" method="get">
             <x-panou.field name="stare" type="select" label="Stare" :options="collect(\App\Modules\Reviews\Models\Review::STATUSES)->map(fn ($l, $k) => $l.' ('.($counts[$k] ?? 0).')')->all()" :value="$status" placeholder="toate" />

@@ -3,6 +3,28 @@
 Formatul: o secțiune `## [versiune] — dată` pentru fiecare release. Textul secțiunii este inclus în pachetul de
 actualizare și afișat administratorului înainte de instalare.
 
+## [1.0.28] — 2026-12-03
+
+Se poate instala direct peste 1.0.0 – 1.0.27.
+
+- **Cod QR pentru recenzii după comandă**. În pagina fiecărei comenzi din panou apare caseta „Recenzie de la client”:
+  - codul QR al comenzii, de pus în colet;
+  - „Tipărește fișa (A6)”: fișa „Mulțumim pentru comandă!” cu codul QR, în limba comenzii (română, maghiară,
+    engleză);
+  - „Descarcă codul QR” (SVG, clar la orice mărime);
+  - „Trimite pe email”: clientul primește un email cu butonul „Lasă o recenzie”.
+- Clientul scanează codul și ajunge pe o pagină cu ramele din comanda lui (cu poză) și cu întrebarea despre magazin.
+  Nu are nevoie de cont și nu-și scrie emailul. Recenziile de acolo primesc automat „Cumpărare verificată” și apar
+  pe site după ce le publicați (Clienți → Recenzii).
+- **Cod QR general** (Clienți → Recenzii), pentru fluturași, vitrină sau cartea de vizită, cu fișe în română,
+  maghiară și engleză.
+- **Cheie nouă de semnare a actualizărilor** (`75e739b202811091`): cheia veche s-a pierdut odată cu mediul de build.
+  Înainte de a încărca acest pachet, faceți o singură dată pașii din cPanel trimiși separat (fișierul `.pub` în
+  `optoplus/shared/chei-actualizari/` și un rând în `optoplus/shared/.env`). De la această versiune cheia nouă este
+  inclusă în cod.
+- Reparat: în subsolul siteului, insignele SAL și ANPC (obligatorii) apăreau ca dreptunghiuri albe goale, pentru că
+  textul lor era tot alb (din 1.0.22).
+
 ## [1.0.27] — 2026-11-27
 
 Se poate instala direct peste 1.0.0 – 1.0.26.

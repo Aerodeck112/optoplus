@@ -68,3 +68,21 @@ Pachetele mari: cPanel → MultiPHP INI Editor → `upload_max_filesize` și `po
 | Ați pierdut cheia de recuperare | `php artisan optoplus:install --rotate-recovery-key` (din Terminal sau o sarcină cron rulată o singură dată). |
 
 Recuperarea a fost testată pe un mediu cPanel simulat (vezi `docs/TESTE.md`).
+
+
+## Cheie de semnare nouă (dacă cheia privată s-a pierdut)
+
+O instalare acceptă doar pachetele semnate cu o cheie din `config/update-keys/` a versiunii instalate sau dintr-un
+director indicat în `shared/.env` prin `OPTOPLUS_UPDATE_KEYS_EXTRA`. Dacă cheia privată veche nu mai există:
+
+1. Pe mașina de build: `php artisan optoplus:release:keygen --out=<director în afara repository-ului>`; cheia publică
+   (`<id>.pub`) se adaugă în `config/update-keys/` (commit), cheia privată se păstrează offline de Optoplus.
+2. Pe hosting, în cPanel → File Manager, în directorul `optoplus/shared/`: se creează directorul `chei-actualizari`
+   și se încarcă în el fișierul `<id>.pub`.
+3. Tot acolo, în `optoplus/shared/.env` (clic dreapta → Edit), se adaugă la sfârșit un rând cu calea completă a
+   directorului (calea contului se vede în stânga, în File Manager, ex. `/home/optoplus`):
+   `OPTOPLUS_UPDATE_KEYS_EXTRA=/home/<contul-cpanel>/optoplus/shared/chei-actualizari`
+4. Panou → Administrare → Actualizări → „Chei de semnare acceptate” trebuie să arate noul identificator. Apoi se
+   încarcă pachetul semnat cu cheia nouă. Rândul din `.env` poate rămâne.
+
+Cheia `75e739b202811091` (de la 1.0.28) a fost introdusă astfel; procedura a fost verificată pe cPanel simulat.

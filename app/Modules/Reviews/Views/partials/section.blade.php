@@ -40,28 +40,7 @@
         @if ($errors->hasAny(['nota', 'mesaj', 'nume', 'email', 'acord', 'titlu']))
             <div class="notice notice--error" role="alert"><x-site.icon name="warn" /><ul>@foreach (['nota', 'mesaj', 'nume', 'email', 'acord', 'titlu'] as $f)@error($f)<li>{{ $message }}</li>@enderror @endforeach</ul></div>
         @endif
-        <form method="post" action="/recenzii/" class="form" novalidate>
-            @csrf
-            @if ($rp)<input type="hidden" name="produs" value="{{ $rp->id }}">@endif
-            <fieldset class="stars-input">
-                <legend>Nota dumneavoastră</legend>
-                <div class="stars-input__row">
-                    @foreach ([5, 4, 3, 2, 1] as $n)
-                        <input type="radio" id="nota-{{ $n }}" name="nota" value="{{ $n }}" @checked((int) old('nota') === $n) required>
-                        <label for="nota-{{ $n }}" title="{{ $n }} {{ $n === 1 ? 'stea' : 'stele' }}"><x-site.icon name="star" :size="30" /><span class="sr-only">{{ $n }} {{ $n === 1 ? 'stea' : 'stele' }}</span></label>
-                    @endforeach
-                </div>
-            </fieldset>
-            <div class="field"><label for="rv-titlu">Titlu <span class="hint">(opțional)</span></label><input id="rv-titlu" name="titlu" maxlength="120" value="{{ old('titlu') }}"></div>
-            <div class="field"><label for="rv-mesaj">{{ $rp ? 'Cum vi se pare rama?' : 'Cum a fost experiența cu Optoplus?' }}</label><textarea id="rv-mesaj" name="mesaj" rows="4" minlength="10" maxlength="2000" required>{{ old('mesaj') }}</textarea></div>
-            <div class="grid-2">
-                <div class="field"><label for="rv-nume">Numele</label><input id="rv-nume" name="nume" autocomplete="given-name" maxlength="80" required value="{{ old('nume') }}"><span class="hint">Pe site apare doar prenumele și inițiala numelui.</span></div>
-                <div class="field"><label for="rv-email">Email <span class="hint">(opțional, nu se afișează)</span></label><input id="rv-email" type="email" name="email" autocomplete="email" maxlength="190" value="{{ old('email') }}"><span class="hint">Dacă este emailul cu care ați comandat, recenzia primește eticheta „Cumpărare verificată”.</span></div>
-            </div>
-            <div class="hp" aria-hidden="true"><label for="rv-website">Nu completați acest câmp</label><input id="rv-website" name="website" tabindex="-1" autocomplete="off"></div>
-            <label class="check"><input type="checkbox" name="acord" value="1" required @checked(old('acord'))><span>Sunt de acord ca recenzia să fie publicată pe site (cu prenumele meu). Detalii în <a href="/politica-de-confidentialitate/">politica de confidențialitate</a>.</span></label>
-            <button class="btn btn--primary" type="submit">Trimite recenzia</button>
-        </form>
+        @include('reviews::partials.form', ['rp' => $rp, 'fid' => 'rv'])
     </details>
     <p class="reviews__policy small muted"><strong>Cum verificăm recenziile:</strong> le citim înainte de publicare și nu publicăm spam, limbaj jignitor sau date personale; nu ștergem recenziile pentru că sunt negative. Cele marcate „Cumpărare verificată” sunt trimise de pe adresa de email a unei comenzi la noi; celelalte nu sunt verificate ca provenind de la cumpărători.</p>
 </section>
