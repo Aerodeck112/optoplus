@@ -114,6 +114,22 @@ class LensAdminController extends Controller
         return back()->with('status', 'Oferta a fost salvată. Configuratorul folosește imediat noile valori; comenzile plasate își păstrează snapshotul.');
     }
 
+    /**
+     * 1.0.28: proveniența afișată clienților pentru o lentilă: produsă în laboratorul Optoplus, din stocul existent
+     * sau de la alt producător. „Produsă de noi” doar pentru ce se produce efectiv în laborator.
+     */
+    public function origin(Request $request, int $id)
+    {
+        $product = \App\Modules\Catalog\Models\Product::where('type', 'lens')->findOrFail($id);
+        $origin = $request->validate(['provenienta' => ['required', 'in:laborator,stoc,comercializat']])['provenienta'];
+        $product->update(['made_in_house' => $origin === 'laborator']);
+        \App\Modules\Lenses\Models\LensProduct::where('product_id', $product->id)->update(['from_stock' => $origin === 'stoc']);
+        \App\Core\Audit\Audit::log('lenses.origin_changed', $product, ['provenienta' => $origin]);
+        app(\App\Modules\Storefront\Services\PageCache::class)->flush();
+
+        return back()->with('status', 'Proveniența lentilei „'.$product->name.'” a fost salvată.');
+    }
+
     public function rules()
     {
         return view('lenses::panel.rules', ['rules' => CompatibilityRule::orderBy('priority')->get()]);

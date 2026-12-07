@@ -1414,3 +1414,5 @@ input:not([type]), input[type="text"], input[type="email"], input[type="tel"], i
 .invite__product h2 { font-size: 1.15rem; }
 .invite__done { display: flex; align-items: center; gap: var(--s2); color: var(--verde-stoc, #1f7a4d); font-weight: 600; margin: 0; }
 .invite__hello { font-weight: 700; color: var(--bleumarin); margin: 0 0 var(--s1); font-size: 1.1rem; }
+/* 1.0.28: lentile din stocul existent (nu produse de Optoplus) */
+.tag--stock { background: #eef3f8; color: var(--bleumarin); border-color: #c9d6e3; }

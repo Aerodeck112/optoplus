@@ -2,7 +2,7 @@
     /** @var \App\Modules\Storefront\Services\SiteContext $site */
     $site = app(\App\Modules\Storefront\Services\SiteContext::class);
     $metaTitle = trim($__env->yieldContent('title'));
-    $metaTitle = $metaTitle !== '' ? $metaTitle.' — Optoplus' : 'Optoplus — lentile produse de noi, ochelari configurați pentru tine';
+    $metaTitle = $metaTitle !== '' ? $metaTitle.' — Optoplus' : 'Optoplus — lentile speciale produse de noi, ochelari configurați pentru tine';
     $metaDescription = trim($__env->yieldContent('description'));
     $canonical = trim($__env->yieldContent('canonical')) ?: $site->canonical(request());
     $robots = trim($__env->yieldContent('robots')) ?: $site->robots();
@@ -139,7 +139,7 @@
     <div class="wrap site-footer__grid">
         <div class="site-footer__brand">
             <img src="/images/optoplus-logo-alb.png" alt="Optoplus" width="141" height="48" loading="lazy">
-            <p>Lentile produse în laboratorul nostru. Rame alese pentru tine.</p>
+            <p>Lentile speciale produse în laboratorul nostru. Rame alese pentru tine.</p>
             @if ($phone || $site->setting('contact.email_b2c'))
                 <ul class="site-footer__contact">
                     @if ($phone)<li><a href="tel:{{ preg_replace('/[^+\d]/', '', $phone) }}">{{ $phone }}</a></li>@endif

@@ -34,7 +34,7 @@
     @if ($top)
     <div class="wrap">
         <ul class="hero__facts">
-            <li>Lentilele le facem în laboratorul nostru din Târgu Mureș.</li>
+            <li>Lentilele speciale le facem în laboratorul nostru din Târgu Mureș.</li>
             <li>Un specialist optic verifică fiecare rețetă înainte de producție.</li>
             @if ($dMin && $dMax)<li>Producția durează {{ $dMin }}–{{ $dMax }} zile lucrătoare.</li>@endif
         </ul>

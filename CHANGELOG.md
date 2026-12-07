@@ -18,6 +18,13 @@ Se poate instala direct peste 1.0.0 – 1.0.27.
   pe site după ce le publicați (Clienți → Recenzii).
 - **Cod QR general** (Clienți → Recenzii), pentru fluturași, vitrină sau cartea de vizită, cu fișe în română,
   maghiară și engleză.
+- **Proveniența lentilelor, fără să inducem în eroare**: lentilele monofocale (Standard și Premium) se livrează din
+  **stocul existent** și apar cu eticheta „Stoc existent”; doar lentilele speciale (progresive, degresive, bifocale)
+  apar ca „Produsă de noi”. Textele de pe site spun acum „Lentile speciale produse de noi” (prima pagină, pagina
+  Lentile, banda de sus, subsolul, pagina ramei, coșul, finalizarea comenzii, emailul de comandă, „Producția
+  noastră”, „Pentru parteneri”), iar pe pagina ramei „de la … (rama + o pereche de lentile monofocale din stocul
+  existent)”. În panou, la Lentile și matrice, se alege pentru fiecare lentilă „Produsă în laboratorul Optoplus”,
+  „Stoc existent” sau „Produs comercializat”. Ciorna termenilor și condițiilor a fost corectată la fel.
 - Reparat: în subsolul siteului, insignele SAL și ANPC (obligatorii) apăreau ca dreptunghiuri albe goale, pentru că
   textul lor era tot alb (din 1.0.22).
 

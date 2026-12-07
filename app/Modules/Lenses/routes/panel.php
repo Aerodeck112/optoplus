@@ -17,6 +17,7 @@ Route::prefix('lentile')->name('lenses.')->group(function () {
     });
     Route::middleware('permission:lenses.edit')->group(function () {
         Route::post('oferte/{id}', [L::class, 'updateOffering'])->whereNumber('id')->name('offering.update');
+        Route::post('produse/{id}/provenienta', [L::class, 'origin'])->whereNumber('id')->name('origin');
         Route::post('reguli', [L::class, 'saveRule'])->name('rules.store');
         Route::post('reguli/{id}', [L::class, 'saveRule'])->whereNumber('id')->name('rules.update');
         Route::get('tratamente/nou', [T::class, 'edit'])->name('treatments.create');

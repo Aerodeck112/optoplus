@@ -30,7 +30,7 @@
                         @if ($line)
                             <ul class="line__parts">
                                 @foreach ($line['components'] as $c)
-                                    <li><span>{{ $c->name }}@if($c->type === 'lens')<span class="tag tag--lab">produse de noi</span>@endif</span>
+                                    <li><span>{{ $c->name }}@if($c->type === 'lens' && $c->productId)@php($lp = \App\Modules\Lenses\Models\LensProduct::with('product:id,made_in_house')->find($c->productId))<x-site.lens-origin :made="(bool) $lp?->product?->made_in_house" :stock="(bool) $lp?->from_stock" :supplier="false" />@endif</span>
                                         <span>@if($c->discountTotal())<del>{{ $fmt($c->amount()) }}</del> @endif{{ $c->included ? 'inclus' : $fmt($c->gross) }}</span></li>
                                 @endforeach
                             </ul>
@@ -92,7 +92,7 @@
             @else
                 <p class="error-text">Corectați produsele marcate înainte de a continua.</p>
             @endif
-            <p class="small muted">{{ \App\Core\Support\Tax::note() }} Lentilele sunt produse în laboratorul Optoplus după comandă; timpul de producție se adaugă celui de transport.</p>
+            <p class="small muted">{{ \App\Core\Support\Tax::note() }} Lentilele speciale sunt produse în laboratorul Optoplus după comandă, iar cele din stoc se pregătesc și se montează în ramă; timpul de execuție se adaugă celui de transport.</p>
         </aside>
     </form>
     @endif

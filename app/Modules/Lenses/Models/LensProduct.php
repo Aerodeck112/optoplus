@@ -40,6 +40,7 @@ class LensProduct extends Model
             'usages' => 'array',
             'quote_only' => 'boolean',
             'is_confirmed' => 'boolean',
+            'from_stock' => 'boolean',
         ];
     }
 

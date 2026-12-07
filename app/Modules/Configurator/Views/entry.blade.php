@@ -1,6 +1,6 @@
 @extends('layouts.site')
 @section('title', 'Configurează ochelarii')
-@section('description', 'Configurează ochelarii de vedere în 5 pași: rama, rețeta, lentila produsă în laboratorul Optoplus, tratamentele și prețul final, vizibil la fiecare pas.')
+@section('description', 'Configurează ochelarii de vedere în 5 pași: rama, rețeta, lentila (din stoc sau produsă în laboratorul Optoplus), tratamentele și prețul final, vizibil la fiecare pas.')
 @section('content')
 <div class="wrap">
     <x-site.breadcrumbs :items="['Configurează ochelarii' => null]" />

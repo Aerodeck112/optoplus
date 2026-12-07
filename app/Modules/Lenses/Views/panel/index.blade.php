@@ -23,7 +23,19 @@
                     <td><x-panou.badge :tone="['activ' => 'ok', 'neconfirmat' => 'warn', 'inactiv' => 'danger'][$o->status] ?? null">{{ $o->status }}</x-panou.badge></td>
                 </tr>@endforeach</tbody>
             </table></div>
-            <x-slot:footer><span class="small muted">{{ $first->product->made_in_house ? 'Produsă în laboratorul Optoplus' : 'Produs comercializat' }} · unitate: {{ $first->product->sale_unit === 'pair' ? 'pereche' : 'bucată' }} · formă: {{ $first->lensProduct?->supplyFormLabel() }}</span></x-slot:footer>
+            <x-slot:footer>
+                @can('lenses.edit')
+                <form method="post" action="{{ route('panou.lenses.origin', $first->product->id) }}" class="cluster" style="gap:.4rem;margin-bottom:.4rem" data-autosubmit>@csrf
+                    <label class="small" for="origin-{{ $first->product->id }}"><strong>Proveniența afișată clienților</strong></label>
+                    <select id="origin-{{ $first->product->id }}" name="provenienta">
+                        @foreach (['laborator' => 'Produsă în laboratorul Optoplus', 'stoc' => 'Stoc existent', 'comercializat' => 'Produs comercializat (alt producător)'] as $k => $lbl)
+                            <option value="{{ $k }}" @selected(($first->product->made_in_house ? 'laborator' : ($first->lensProduct?->from_stock ? 'stoc' : 'comercializat')) === $k)>{{ $lbl }}</option>
+                        @endforeach
+                    </select>
+                    <noscript><button class="btn btn--small">Salvează</button></noscript>
+                </form>
+                @endcan
+                <span class="small muted">{{ $first->product->made_in_house ? 'Produsă în laboratorul Optoplus' : ($first->lensProduct?->from_stock ? 'Stoc existent' : 'Produs comercializat') }} · unitate: {{ $first->product->sale_unit === 'pair' ? 'pereche' : 'bucată' }} · formă: {{ $first->lensProduct?->supplyFormLabel() }}</span></x-slot:footer>
         </x-panou.panel>
     @endforeach
 @endsection

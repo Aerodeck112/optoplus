@@ -100,7 +100,7 @@ class ContentRefresh
             foreach ($blocks as $i => $b) {
                 $out[] = $b;
                 if ($i === 0) {
-                    $out[] = ['type' => 'video', 'data' => ['title' => 'Fabrica de lentile, în imagini', 'text' => 'Lentilele se fac aici, în laboratorul nostru din Târgu Mureș: de la lentila semifinisată la ochelarii montați.', 'youtube_url' => self::VIDEO_PRODUCTIE, 'caption' => 'Video de prezentare — fabrica de lentile Optoplus', 'autoplay' => true]];
+                    $out[] = ['type' => 'video', 'data' => ['title' => 'Fabrica de lentile, în imagini', 'text' => 'Lentilele speciale se fac aici, în laboratorul nostru din Târgu Mureș: de la lentila semifinisată la ochelarii montați.', 'youtube_url' => self::VIDEO_PRODUCTIE, 'caption' => 'Video de prezentare — fabrica de lentile Optoplus', 'autoplay' => true]];
                 }
             }
 

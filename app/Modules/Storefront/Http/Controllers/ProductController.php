@@ -52,6 +52,7 @@ class ProductController extends Controller
             'default' => $default,
             'reduced' => $reduced,
             'withLenses' => $withLenses,
+            'withLensesFromStock' => isset($cheapest) && $cheapest ? (bool) \App\Modules\Lenses\Models\LensProduct::where('product_id', $cheapest->lens_product_id)->value('from_stock') : false,
             'spec' => $product->frameSpec,
             'attrs' => collect(['gen' => 'Pentru', 'material' => 'Material', 'forma' => 'Formă', 'tip_rama' => 'Tip ramă', 'constructie' => 'Construcție'])
                 ->map(fn ($label, $code) => ['label' => $label, 'values' => $product->attributeLabels($code)])

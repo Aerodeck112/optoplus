@@ -30,8 +30,8 @@ class LocalizedSiteTest extends TestCase
         $html = $this->get('/en/lentile/')->assertOk()->getContent();
 
         $this->assertStringContainsString('<html lang="en">', $html);
-        $this->assertStringContainsString('Lenses made by us', $html);
-        $this->assertStringNotContainsString('Lentile produse de noi', $html);
+        $this->assertStringContainsString('Special lenses made by us', $html);
+        $this->assertStringNotContainsString('Lentile speciale produse de noi', $html);
         $this->assertStringContainsString('href="/en/configurator/"', $html, 'linkurile interne păstrează limba');
         $this->assertStringContainsString('hreflang="hu" href="https://optoplus.ro/hu/lentile/"', $html);
         $this->assertStringContainsString('rel="canonical" href="https://optoplus.ro/en/lentile/"', $html);
@@ -41,8 +41,8 @@ class LocalizedSiteTest extends TestCase
 
     public function test_hungarian_and_romanian_pages(): void
     {
-        $this->get('/hu/lentile/')->assertOk()->assertSee('Saját gyártású lencsék')->assertSee('lang="hu"', false);
-        $this->get('/lentile/')->assertOk()->assertSee('Lentile produse de noi')->assertSee('<html lang="ro">', false);
+        $this->get('/hu/lentile/')->assertOk()->assertSee('Általunk gyártott speciális lencsék')->assertSee('lang="hu"', false);
+        $this->get('/lentile/')->assertOk()->assertSee('Lentile speciale produse de noi')->assertSee('<html lang="ro">', false);
     }
 
     public function test_redirects_and_forms_keep_the_language(): void

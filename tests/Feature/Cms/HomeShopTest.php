@@ -44,7 +44,7 @@ class HomeShopTest extends TestCase
             ->getContent();
         $this->assertSame(1, substr_count($html, '<h1'), 'o singură h1: titlul primului banner');
         $this->assertStringContainsString('<h1 class="banner__title">', $html);
-        $this->assertStringContainsString('<h2 class="hero__title">Lentilele le facem în laboratorul nostru</h2>', $html);
+        $this->assertStringContainsString('<h2 class="hero__title">Lentilele speciale le facem în laboratorul nostru</h2>', $html);
         $this->assertStringContainsString('26,00', (string) app(Settings::class)->get('site.topbar_text'));
     }
 

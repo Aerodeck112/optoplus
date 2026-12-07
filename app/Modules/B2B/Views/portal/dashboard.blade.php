@@ -48,6 +48,6 @@
     @else
         Prețurile din portal sunt cele din lista dumneavoastră de preț; sunt finale (firma nu este plătitoare de TVA).
     @endif
-    Lentilele sunt produse în laboratorul Optoplus după verificarea fiecărei rețete de către un specialist optic.
+    Lentilele speciale sunt produse în laboratorul Optoplus, iar cele din stoc se livrează după verificarea fiecărei rețete de către un specialist optic.
 </p>
 @endsection

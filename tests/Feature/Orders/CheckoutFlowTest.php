@@ -59,7 +59,7 @@ class CheckoutFlowTest extends TestCase
         $this->assertSame('configuration', $item->kind);
         $this->assertSame($frame->id, $item->snapshot['frame']['variant_id']);
         $this->assertSame('monofocal-standard-150', $item->snapshot['lens']['offering_code']);
-        $this->assertTrue($item->snapshot['lens']['made_in_house']);
+        $this->assertFalse($item->snapshot['lens']['made_in_house'], '1.0.28: monofocalele sunt din stocul existent, nu produse de Optoplus');
         $this->assertTrue($item->snapshot['validation']['requires_review']);
         $this->assertArrayNotHasKey('values', $item->snapshot['prescription'], 'Valorile rețetei nu se copiază în clar în snapshot.');
         $this->assertSame($cfg->prescription_id, $item->prescription_id);

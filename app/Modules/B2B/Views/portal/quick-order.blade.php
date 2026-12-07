@@ -33,7 +33,7 @@
 </form>
 <details class="faq"><summary>Codurile lentilelor și tratamentelor<x-site.icon name="chevron-down" /></summary>
     <div class="table-wrap"><table class="table"><thead><tr><th>Cod</th><th>Lentila</th></tr></thead><tbody>
-        @foreach ($offerings as $o)<tr><td><code>{{ $o->code }}</code></td><td>{{ $o->product->name }}, indice {{ $o->material->indexLabel() }}@if($o->product->made_in_house) <span class="tag tag--lab">produsă de noi</span>@endif</td></tr>@endforeach
+        @foreach ($offerings as $o)<tr><td><code>{{ $o->code }}</code></td><td>{{ $o->product->name }}, indice {{ $o->material->indexLabel() }}@if($o->product->made_in_house) <span class="tag tag--lab">produsă de noi</span>@else <span class="tag">stoc existent</span>@endif</td></tr>@endforeach
     </tbody></table></div>
     <p class="small">Tratamente: <code>antireflex-hidrofob</code>, <code>filtru-lumina-albastra</code>, <code>fotocromatic:gri_85</code> (cu opțiunea după „:”). Se separă cu „;”.</p>
 </details>

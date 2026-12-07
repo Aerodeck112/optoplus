@@ -39,7 +39,7 @@ class PartnersPageRefresh
         $min = $s->get('orders.production_days_min');
         $max = $s->get('orders.production_days_max');
         $points = [
-            ['text' => 'Lentile produse în laboratorul propriu'],
+            ['text' => 'Lentile speciale produse în laboratorul propriu'],
             ['text' => 'Fiecare rețetă verificată de un specialist optic'],
             ['text' => 'Cod intern al pacientului în loc de nume'],
         ];
@@ -49,7 +49,7 @@ class PartnersPageRefresh
 
         return ['type' => 'b2b_hero', 'data' => [
             'eyebrow' => 'Pentru clinici, cabinete și magazine de optică',
-            'title' => 'Lentile din laboratorul nostru, comandate simplu pentru pacienții dumneavoastră.',
+            'title' => 'Lentile speciale din laboratorul nostru, comandate simplu pentru pacienții dumneavoastră.',
             'subtitle' => 'Un portal pentru toată echipa: comandați mai multe lucrări odată, urmăriți fiecare lucrare de la verificarea rețetei până la expediere și găsiți ofertele și documentele într-un singur loc.',
             'primary' => ['label' => 'Devino partener', 'url' => '/parteneri/#cerere'],
             'secondary' => ['label' => 'Autentificare parteneri', 'url' => '/portal/autentificare/'],

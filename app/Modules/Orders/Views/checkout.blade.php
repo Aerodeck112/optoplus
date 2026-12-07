@@ -145,7 +145,7 @@
             </div>
             <label class="check" style="margin-top: 16px"><input type="checkbox" name="acord_termeni" value="1" required @checked($v('acord_termeni'))><span>Am citit și accept <a href="/termeni-si-conditii/" target="_blank" rel="noopener">termenii și condițiile</a> și <a href="/politica-de-confidentialitate/" target="_blank" rel="noopener">politica de confidențialitate</a>.</span></label>
             <button class="btn btn--primary btn--block" type="submit" name="actiune" value="plaseaza" @disabled(! $paymentMethods || ! $quote->isValid() || $itemErrors) style="margin-top: 16px">Comandă cu obligație de plată</button>
-            <p class="summary__note">Lentilele se produc după comandă, în laboratorul nostru. Un specialist optic verifică rețeta înainte de producție și vă contactează dacă e nevoie de o clarificare.</p>
+            <p class="summary__note">Lentilele speciale se produc după comandă, în laboratorul nostru; cele din stoc se pregătesc și se montează în ramă. Un specialist optic verifică rețeta înainte de producție și vă contactează dacă e nevoie de o clarificare.</p>
         </aside>
     </form>
 </div>

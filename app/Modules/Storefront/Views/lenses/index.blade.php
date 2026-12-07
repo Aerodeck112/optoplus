@@ -1,13 +1,13 @@
 @extends('layouts.site')
-@section('title', 'Lentile de vedere produse în laboratorul nostru')
+@section('title', 'Lentile de vedere: lentile speciale produse de noi și lentile din stoc')
 @section('description', 'Lentile monofocale, progresive, degresive și bifocale produse de Optoplus, cu indici de subțiere și tratamente. Prețuri pe pereche, configurare după rețetă.')
 @section('content')
 <div class="wrap">
     <x-site.breadcrumbs :items="['Lentile' => null]" />
     <header class="page-hero page-hero--bleu">
         <div class="page-hero__text">
-            <h1>Lentile produse de noi</h1>
-            <p class="lead">Lentilele de mai jos se fac în laboratorul Optoplus, după rețeta ta. Alegi familia potrivită pentru cum folosești ochelarii, apoi grosimea și tratamentele; un specialist verifică fiecare comandă înainte de producție.</p>
+            <h1>Lentile speciale produse de noi</h1>
+            <p class="lead">Lentilele speciale (marcate „Produsă de noi”) le facem în laboratorul Optoplus, după rețeta ta; cele marcate „Stoc existent” le livrăm din stoc. Alegi familia potrivită pentru cum folosești ochelarii, apoi grosimea și tratamentele; un specialist verifică fiecare comandă înainte de execuție.</p>
             <div class="btn-row"><a class="btn btn--primary" href="/configurator/">Configurează ochelarii</a><a class="btn" href="/ghiduri/">Ghid: ce lentile mi se potrivesc?</a></div>
         </div>
         @if (count($families) > 1)
@@ -27,7 +27,7 @@
             <div class="lens-fam__list">
                 @foreach ($f['products'] as $p)
                     <a class="lens-offer" href="{{ $p->url() }}">
-                        @if($p->made_in_house)<span class="tag tag--lab"><x-site.icon name="lab" :size="16" />Produsă de Optoplus</span>@else<span class="tag">{{ $p->lens->supplier_name ?: 'Producător terț' }}</span>@endif
+                        <x-site.lens-origin :made="(bool) $p->made_in_house" :stock="(bool) $p->lens->from_stock" :supplier="$p->lens->supplier_name" />
                         <strong class="lens-offer__name">{{ $p->name }}</strong>
                         <span class="lens-offer__text">{{ $p->lens->customer_summary }}</span>
                         <span class="lens-offer__meta">Indici: {{ $p->lens->offerings->map(fn ($o) => $o->material->indexLabel())->implode(' · ') }}</span>

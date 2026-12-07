@@ -64,7 +64,7 @@
                 @endif
             </div>
             @if ($withLenses)
-                <p class="split-note"><x-site.icon name="lens" /><span>Cu lentile produse în laboratorul nostru: de la <strong>{{ \App\Core\Support\Money::format($withLenses, true, app(\App\Modules\Regions\Services\Regions::class)->currency()) }}</strong> (rama + o pereche de lentile monofocale). Prețul final îl vedeți la fiecare pas al configurării.</span></p>
+                <p class="split-note"><x-site.icon name="lens" /><span>Cu lentile: de la <strong>{{ \App\Core\Support\Money::format($withLenses, true, app(\App\Modules\Regions\Services\Regions::class)->currency()) }}</strong> (rama + o pereche de lentile monofocale{{ ! empty($withLensesFromStock) ? ' din stocul existent' : '' }}). Prețul final îl vedeți la fiecare pas al configurării.</span></p>
             @endif
             <div class="buy__box">
                 <form method="post" action="/configurator/start/" class="form" id="buy-form">
@@ -107,7 +107,7 @@
             </div>
             <ul class="perks" aria-label="Pe scurt">
                 @if ($product->configurable_with_lenses)
-                    <li class="perks__item perks__item--verde"><span class="perks__icon"><x-site.icon name="lab" /></span>Lentile produse în laboratorul nostru</li>
+                    <li class="perks__item perks__item--verde"><span class="perks__icon"><x-site.icon name="lab" /></span>Lentile speciale produse în laboratorul nostru</li>
                     <li class="perks__item perks__item--mov"><span class="perks__icon"><x-site.icon name="shield" /></span>Rețeta verificată de un specialist optic</li>
                 @endif
                 <li class="perks__item perks__item--portocaliu"><span class="perks__icon"><x-site.icon name="truck" /></span>Livrare prin curier în toată România</li>

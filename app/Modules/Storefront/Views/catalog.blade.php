@@ -1,6 +1,6 @@
 @extends('layouts.site')
 @section('title', $heading.($products->currentPage() > 1 ? ' — pagina '.$products->currentPage() : ''))
-@section('description', $intro ? \Illuminate\Support\Str::limit($intro, 155) : $heading.' din catalogul Optoplus. Comandă rama simplă sau cu lentile produse în laboratorul nostru.')
+@section('description', $intro ? \Illuminate\Support\Str::limit($intro, 155) : $heading.' din catalogul Optoplus. Comandă rama simplă sau cu lentile de vedere.')
 @section('canonical', $canonical)
 @if ($noindex)@section('robots', 'noindex, follow')@endif
 @section('content')

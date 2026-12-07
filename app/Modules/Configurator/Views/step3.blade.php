@@ -15,7 +15,7 @@
                     <legend class="sr-only">{{ $g['product']->name }}</legend>
                     <div style="display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: baseline">
                         <h3 style="margin: 0">{{ $g['product']->name }}</h3>
-                        @if ($g['product']->made_in_house)<span class="tag tag--lab"><x-site.icon name="lab" :size="16" />Produsă de noi</span>@endif
+                        <x-site.lens-origin :made="(bool) $g['product']->made_in_house" :stock="(bool) $g['lens']->from_stock" :supplier="false" />
                     </div>
                     <p class="muted" style="margin: 6px 0 12px">{{ $g['lens']->customer_summary }} <a href="{{ $g['product']->url() }}" target="_blank" rel="noopener">Detalii</a></p>
                     <div class="choice-grid choice-grid--2">

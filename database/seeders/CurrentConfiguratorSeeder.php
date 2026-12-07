@@ -62,14 +62,15 @@ class CurrentConfiguratorSeeder extends Seeder
             foreach ($products as $slug => [$name, $family, $design, $tier, $summary, $usages]) {
                 $product = Product::updateOrCreate(['slug' => 'lentile-'.$slug], [
                     'type' => Product::TYPE_LENS, 'name' => $name, 'status' => Product::STATUS_PUBLISHED,
-                    'made_in_house' => true, 'sale_unit' => 'pair', 'availability_mode' => 'la_comanda',
+                    // 1.0.28: monofocalele se livrează din stocul existent; doar lentilele speciale sunt produse de Optoplus
+                    'made_in_house' => $family !== 'monofocal', 'sale_unit' => 'pair', 'availability_mode' => 'la_comanda',
                     'primary_category_id' => $category->id, 'published_at' => now(),
                     'short_description' => '<p>'.e($summary).'</p>',
                 ]);
                 $product->categories()->syncWithoutDetaching([$category->id]);
                 LensProduct::updateOrCreate(['product_id' => $product->id], [
                     'family_id' => $families[$family]->id, 'design' => $design, 'supply_form' => 'montata',
-                    'usages' => $usages, 'tier' => $tier, 'customer_summary' => $summary,
+                    'from_stock' => $family === 'monofocal', 'usages' => $usages, 'tier' => $tier, 'customer_summary' => $summary,
                     'required_measurements' => $family === 'progresiv' ? ['fitting_height'] : [],
                     'source' => self::SOURCE, 'is_confirmed' => false,
                 ]);

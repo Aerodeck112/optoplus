@@ -63,7 +63,7 @@ class HomeShopRefresh
             return; // păstrăm ce a scris echipa (și gol = fără bandă)
         }
         $price = $s->get('shipping.courier_price');
-        $s->set('site.topbar_text', 'Lentile produse în laboratorul nostru.'
+        $s->set('site.topbar_text', 'Lentile speciale produse în laboratorul nostru.'
             .($price !== null ? ' Livrare prin curier în toată România: '.Money::format((int) $price).'.' : ''));
     }
 
@@ -83,7 +83,7 @@ class HomeShopRefresh
 
         $out = [];
         $out[] = ['type' => 'banner_carousel', 'data' => ['slides' => [
-            ['badge' => '', 'title' => 'Lentile produse de noi. Ochelari configurați pentru tine.',
+            ['badge' => '', 'title' => 'Lentile speciale produse de noi. Ochelari configurați pentru tine.',
                 'text' => 'Alegi rama, introduci rețeta și vezi prețul final la fiecare pas. Un specialist optic verifică rețeta înainte de producție.',
                 'primary' => ['label' => 'Configurează ochelarii', 'url' => '/configurator/'], 'secondary' => ['label' => 'Vezi ramele', 'url' => '/rame/'],
                 'illustration' => 'femeie', 'photo' => null, 'product' => $women, 'product2' => null, 'background' => 'bleu'],
@@ -96,13 +96,13 @@ class HomeShopRefresh
                 'primary' => ['label' => 'Vezi lentilele progresive', 'url' => '/lentile/#progresiv'], 'secondary' => ['label' => 'Ce lentile mi se potrivesc?', 'url' => '/ghiduri/ce-lentile-mi-se-potrivesc/'],
                 'illustration' => 'senior', 'photo' => null, 'product' => $rx, 'product2' => null, 'background' => 'piersica'],
             ['badge' => '', 'title' => 'Ochelari pentru copii',
-                'text' => 'Rame pentru copii, cu lentile făcute după rețetă în laboratorul nostru.',
+                'text' => 'Rame pentru copii, cu lentile potrivite rețetei.',
                 'primary' => ['label' => 'Vezi ramele pentru copii', 'url' => '/rame/copii/'], 'secondary' => ['label' => 'Cum citești rețeta', 'url' => '/ghiduri/cum-citesti-reteta/'],
                 'illustration' => 'copil', 'photo' => null, 'product' => $kids, 'product2' => null, 'background' => 'menta'],
         ]]];
         $out[] = ['type' => 'quick_links', 'data' => ['items' => [
             ['icon' => 'lens', 'color' => 'azur', 'title' => 'Configurează ochelarii', 'text' => 'pas cu pas, cu prețul la vedere', 'url' => '/configurator/'],
-            ['icon' => 'lab', 'color' => 'verde', 'title' => 'Lentile din laboratorul nostru', 'text' => 'făcute după rețeta ta', 'url' => '/productia-noastra/'],
+            ['icon' => 'lab', 'color' => 'verde', 'title' => 'Lentile speciale din laboratorul nostru', 'text' => 'făcute după rețeta ta', 'url' => '/productia-noastra/'],
             ['icon' => 'shield', 'color' => 'mov', 'title' => 'Verificare de specialist', 'text' => 'pentru fiecare rețetă', 'url' => '/ghiduri/cum-citesti-reteta/'],
             ['icon' => 'truck', 'color' => 'portocaliu', 'title' => 'Livrare prin curier', 'text' => 'în toată România', 'url' => '/politica-ramburs-retur/'],
             ['icon' => 'ruler', 'color' => 'rosu', 'title' => 'Distanța pupilară', 'text' => 'cum o măsori', 'url' => '/ghiduri/distanta-pupilara/'],
@@ -119,7 +119,7 @@ class HomeShopRefresh
         $out[] = ['type' => 'products', 'data' => ['title' => 'Cele mai noi rame', 'intro' => 'Alege rama, iar lentilele le facem noi.', 'brand' => '', 'gen' => '', 'layout' => 'carusel', 'limit' => 12,
             'cta' => ['label' => 'Toate ramele', 'url' => '/rame/']]];
         if ($hero = $by->get('hero_lens')) {
-            $hero['data']['title'] = 'Lentilele le facem în laboratorul nostru';
+            $hero['data']['title'] = 'Lentilele speciale le facem în laboratorul nostru';
             $hero['data']['subtitle'] = 'Fiecare pereche e produsă după rețeta ta și verificată de un specialist optic. Mișcă lentila: marcajele de pe ea sunt cele de pe lentilele progresive reale.';
             $hero['data']['primary'] = ['label' => 'Vezi lentilele', 'url' => '/lentile/'];
             $hero['data']['secondary'] = ['label' => 'Producția noastră', 'url' => '/productia-noastra/'];

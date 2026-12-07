@@ -81,11 +81,11 @@ h1 .hl{background:linear-gradient(90deg,#fff 0%,var(--glass) 40%,var(--amber) 60
         <nav class="langs" aria-label="Limba / Language / Nyelv" translate="no">@foreach (\App\Modules\I18n\Support\Locales::ALL as $code => $name)<a href="{{ \App\Modules\I18n\Support\Locales::path($code, $plainPath) }}" hreflang="{{ $code }}" lang="{{ $code }}" data-no-localize @if($code === app()->getLocale()) aria-current="true" @endif>{{ strtoupper($code) }}</a>@endforeach</nav>
         <p class="badge"><span class="dot" aria-hidden="true"></span>Magazinul online este în lucru</p>
         <h1>Noul magazin <span class="hl">Optoplus</span> prinde contur</h1>
-        <p class="lead">Echipa <strong>VITIM</strong> lucrează chiar acum la magazinul online: rame alese pentru tine și <strong>lentile produse în laboratorul Optoplus</strong>, configurate pas cu pas, după rețeta ta.</p>
+        <p class="lead">Echipa <strong>VITIM</strong> lucrează chiar acum la magazinul online: rame alese pentru tine și <strong>lentile speciale produse în laboratorul Optoplus</strong>, configurate pas cu pas, după rețeta ta.</p>
         @if ($message)<p class="lead">{{ $message }}</p>@endif
         <ul class="steps" aria-label="Ce pregătim">
             <li><span class="ok" aria-hidden="true">✓</span>Catalogul de rame și ochelari</li>
-            <li><span class="ok" aria-hidden="true">✓</span>Lentilele produse în laboratorul nostru</li>
+            <li><span class="ok" aria-hidden="true">✓</span>Lentilele speciale produse în laboratorul nostru</li>
             <li><span class="ok" aria-hidden="true">✓</span>Configuratorul de ochelari, pas cu pas</li>
             <li><span class="busy" aria-hidden="true"></span>Ultimele verificări înainte de lansare</li>
         </ul>

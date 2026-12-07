@@ -7,7 +7,7 @@
     <x-site.breadcrumbs :items="['Lentile' => '/lentile/', $product->name => null]" />
     <div class="product">
         <div>
-            <p>@if($product->made_in_house)<span class="tag tag--lab"><x-site.icon name="lab" :size="16" />Produsă în laboratorul Optoplus</span>@else<span class="tag">Producător: {{ $lens->supplier_name ?: 'terț' }}</span>@endif <span class="tag">{{ $lens->supplyFormLabel() }}</span></p>
+            <p><x-site.lens-origin :made="(bool) $product->made_in_house" :stock="(bool) $lens->from_stock" :supplier="$lens->supplier_name" :long="true" /> <span class="tag">{{ $lens->supplyFormLabel() }}</span></p>
             <h1>{{ $product->name }}</h1>
             <p class="lead">{{ $lens->customer_summary }}</p>
             @include('storefront::partials.family-diagram', ['code' => $lens->family->code])

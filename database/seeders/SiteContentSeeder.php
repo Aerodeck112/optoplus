@@ -148,10 +148,10 @@ class SiteContentSeeder extends Seeder
         $m = fn (string $file) => $this->media[$file] ?? null;
         $link = fn (string $label, string $url) => ['label' => $label, 'url' => $url];
 
-        $svc->upsert('/', 'home', 'Lentile produse de noi. Ochelari configurați pentru tine.', [
+        $svc->upsert('/', 'home', 'Lentile speciale produse de noi. Ochelari configurați pentru tine.', [
             ['type' => 'hero_lens', 'data' => [
-                'title' => 'Lentile produse de noi. Ochelari configurați pentru tine.',
-                'subtitle' => 'Alegi rama, introduci rețeta și vezi prețul final la fiecare pas. Lentilele le facem în laboratorul nostru, iar un specialist verifică rețeta înainte de producție.',
+                'title' => 'Lentile speciale produse de noi. Ochelari configurați pentru tine.',
+                'subtitle' => 'Alegi rama, introduci rețeta și vezi prețul final la fiecare pas. Lentilele speciale le facem în laboratorul nostru, iar un specialist verifică rețeta înainte de producție.',
                 'primary' => $link('Configurează ochelarii', '/configurator/'),
                 'secondary' => $link('Vezi ramele', '/rame/'),
                 'b2b_text' => 'Ai o clinică, un cabinet sau un magazin de optică?',
@@ -221,7 +221,7 @@ class SiteContentSeeder extends Seeder
                 ],
             ]],
             ['type' => 'photo_row', 'data' => [
-                'title' => 'Lentile din laboratorul nostru',
+                'title' => 'Lentile speciale din laboratorul nostru',
                 'intro' => 'Fotografii de produs ale unor lentile realizate de noi.',
                 'items' => array_values(array_filter([
                     ['media' => $m('lentila-progresiva-marcaje-2.webp'), 'caption' => 'Lentilă progresivă nedebitată, cu marcajele de centrare.'],

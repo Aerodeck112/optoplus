@@ -41,7 +41,7 @@ class OrderUpdate extends Notification implements ShouldQueue
                     $mail->line("• {$item->quantity} × {$item->name} — ".Money::format($item->line_total, true, $order->currency));
                 }
                 if ($order->requiresProduction()) {
-                    $mail->line('Lentilele se produc în laboratorul nostru după comandă. Un specialist optic verifică rețeta înainte de producție și vă contactează dacă e nevoie de o clarificare.');
+                    $mail->line('Lentilele se pregătesc după comandă (cele speciale se produc în laboratorul nostru). Un specialist optic verifică rețeta înainte de producție și vă contactează dacă e nevoie de o clarificare.');
                 }
                 // 1.0.22: confirmarea contractului pe suport durabil — termenii, dreptul de retragere (și funcția online),
                 // formularul tip și garanția legală.
