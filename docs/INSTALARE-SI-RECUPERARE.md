@@ -69,3 +69,16 @@ Pachetele mari: cPanel → MultiPHP INI Editor → `upload_max_filesize` și `po
 
 Recuperarea a fost testată pe un mediu cPanel simulat (vezi `docs/TESTE.md`).
 
+## Cheie de semnare nouă (dacă cheia privată s-a pierdut)
+
+O instalare acceptă doar pachetele semnate cu o cheie din `config/update-keys/` a versiunii active (sau dintr-un
+director indicat în `shared/.env` prin `OPTOPLUS_UPDATE_KEYS_EXTRA`). Dacă cheia privată nu mai există:
+
+1. Pe mașina de build: `php artisan optoplus:release:keygen --out=<director în afara repository-ului>`; fișierul
+   `<id>.pub` se adaugă în `config/update-keys/` (commit), cheia privată se păstrează offline de Optoplus.
+2. Pe hosting, o singură dată: cPanel → File Manager → `optoplus/releases/<versiunea activă>/config/update-keys/`
+   → Upload → `<id>.pub` (versiunea activă e în `optoplus/current.json`).
+3. Panou → Administrare → Actualizări → „Chei de semnare acceptate” arată noul identificator; apoi se încarcă
+   pachetul. Din versiunea următoare, cheia e inclusă în cod.
+
+Folosită la trecerea 1.0.27 → 1.0.28 (cheia `b5bf0bfeac92a7f4`); verificată pe cPanel simulat.

@@ -12,3 +12,10 @@ Identificatorul cheii (`key_id`) este format din primele 16 caractere hex ale SH
 La data livrării nu există încă o cheie de producție: se generează de responsabilul de release Optoplus,
 iar fișierul `.pub` se adaugă aici înainte de primul pachet semnat.
 
+## Istoric
+
+- `d230eb5c6722ea05` — prima cheie de producție (1.0.0 – 1.0.27). Rămâne acceptată. Cheia privată s-a pierdut odată
+  cu mediul de build (2026-12-03).
+- `b5bf0bfeac92a7f4` — cheia de semnare de la 1.0.28 (aprobată de Optoplus, 2026-12-07). O instalare 1.0.27 o acceptă
+  după ce fișierul `b5bf0bfeac92a7f4.pub` este încărcat în `optoplus/releases/1.0.27/config/update-keys/` (cPanel →
+  File Manager); de la 1.0.28 este inclusă în cod. Cheia privată o păstrează Optoplus, offline.

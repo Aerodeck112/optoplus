@@ -25,6 +25,9 @@ Se poate instala direct peste 1.0.0 – 1.0.27.
   noastră”, „Pentru parteneri”), iar pe pagina ramei „de la … (rama + o pereche de lentile monofocale din stocul
   existent)”. În panou, la Lentile și matrice, se alege pentru fiecare lentilă „Produsă în laboratorul Optoplus”,
   „Stoc existent” sau „Produs comercializat”. Ciorna termenilor și condițiilor a fost corectată la fel.
+- **Cheie de semnare nouă pentru actualizări** (`b5bf0bfeac92a7f4`), alături de cea veche, care rămâne acceptată.
+  Înainte de prima instalare a acestui pachet, fișierul `b5bf0bfeac92a7f4.pub` se încarcă o singură dată în
+  `optoplus/releases/1.0.27/config/update-keys/` (pașii sunt în fișierul trimis separat).
 - Reparat: în subsolul siteului, insignele SAL și ANPC (obligatorii) apăreau ca dreptunghiuri albe goale, pentru că
   textul lor era tot alb (din 1.0.22).
 
