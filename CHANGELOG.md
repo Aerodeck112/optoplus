@@ -3,6 +3,21 @@
 Formatul: o secțiune `## [versiune] — dată` pentru fiecare release. Textul secțiunii este inclus în pachetul de
 actualizare și afișat administratorului înainte de instalare.
 
+## [1.0.29] — 2026-12-21
+
+Se poate instala direct peste 1.0.0 – 1.0.28.
+
+- **Export CSV cu lista de prețuri**, separat pentru rame și pentru lentile (se deschide direct în Excel: coloane
+  separate prin „;”, virgulă zecimală, diacritice corecte):
+  - **Rame** — butonul „Export prețuri rame (CSV)” din Catalog → Produse (ține cont de filtrele alese: căutare, stare,
+    marcă, disponibilitate). Pentru fiecare culoare: produsul, marca, categoria, starea, culoarea, codul, prețul de
+    bază, prețul afișat clienților (cu promoțiile active), reducerea activă, stocul și linkul.
+  - **Lentile** — butonul „Export prețuri lentile (CSV)” din Lentile și matrice: codul ofertei, lentila, familia,
+    proveniența (produsă de noi / stoc existent), indicele, prețul pe pereche, intervalele de dioptrii (SPH, CYL,
+    ADD), starea și tratamentele cu prețul lor.
+  - Ambele butoane sunt și în Prețuri → Gestionare prețuri. Costul de achiziție apare doar pentru cine are dreptul
+    „Prețuri”. Fiecare export se notează în jurnalul de audit.
+
 ## [1.0.28] — 2026-12-03
 
 Se poate instala direct peste 1.0.0 – 1.0.27.

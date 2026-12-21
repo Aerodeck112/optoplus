@@ -5,6 +5,9 @@ use App\Modules\Pricing\Http\Controllers\PromotionController as P;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('preturi')->name('pricing.')->group(function () {
+    // 1.0.29: lista de prețuri în CSV (rame și lentile)
+    Route::get('export/rame', [\App\Modules\Pricing\Http\Controllers\PriceExportController::class, 'frames'])->middleware(['permission:catalog.view', 'throttle:20,1'])->name('export.frames');
+    Route::get('export/lentile', [\App\Modules\Pricing\Http\Controllers\PriceExportController::class, 'lenses'])->middleware(['permission:lenses.view', 'throttle:20,1'])->name('export.lenses');
     // 1.0.27: gestionarea prețurilor (modificări în masă, reduceri rapide, istoric cu anulare)
     Route::middleware('permission:catalog.prices')->group(function () {
         Route::get('gestionare', [\App\Modules\Pricing\Http\Controllers\PriceToolController::class, 'index'])->name('tools');

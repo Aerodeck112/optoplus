@@ -4,7 +4,11 @@
 @php($money = fn ($b) => \App\Core\Support\Money::format((int) $b))
 @section('content')
     <x-panou.page-head title="Gestionare prețuri" sub="Schimbați prețurile mai multor rame deodată (cu procent sau cu lei, în plus sau în minus, cu rotunjire) sau faceți o reducere pe o perioadă. Vedeți întâi lista cu prețurile noi; abia apoi aplicați. Orice modificare se poate anula din istoric.">
-        <x-slot:actions>@can('pricing.view')<a class="btn" href="{{ route('panou.pricing.promotions.index') }}">Promoții și cupoane</a>@endcan</x-slot:actions>
+        <x-slot:actions>
+            <a class="btn" href="{{ route('panou.pricing.export.frames') }}"><x-panou.icon name="upload" />Export prețuri rame (CSV)</a>
+            @can('lenses.view')<a class="btn" href="{{ route('panou.pricing.export.lenses') }}"><x-panou.icon name="upload" />Export prețuri lentile (CSV)</a>@endcan
+            @can('pricing.view')<a class="btn" href="{{ route('panou.pricing.promotions.index') }}">Promoții și cupoane</a>@endcan
+        </x-slot:actions>
     </x-panou.page-head>
 
     <form method="get" action="{{ route('panou.pricing.tools') }}" class="stack price-tools">

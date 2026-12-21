@@ -2,7 +2,9 @@
 @section('title', 'Lentile și matrice')
 @php($f = fn ($v) => $v === null ? '—' : \App\Modules\Configurator\Support\EyeRx::format($v))
 @section('content')
-    <x-panou.page-head title="Lentile și matricea de fabricație" sub="Ce se poate produce, în ce intervale și la ce preț. Configuratorul blochează tot ce iese din matrice." />
+    <x-panou.page-head title="Lentile și matricea de fabricație" sub="Ce se poate produce, în ce intervale și la ce preț. Configuratorul blochează tot ce iese din matrice.">
+        <x-slot:actions><a class="btn" href="{{ route('panou.pricing.export.lenses') }}" title="Lista de prețuri a lentilelor și tratamentelor, pentru Excel"><x-panou.icon name="upload" />Export prețuri lentile (CSV)</a></x-slot:actions>
+    </x-panou.page-head>
     @if ($unconfirmed)
         <div class="alert alert--warn">{{ $unconfirmed }} oferte sunt „neconfirmate” (preluate din configuratorul vechi). {{ $sellUnconfirmed ? 'Se pot vinde momentan (OPTOPLUS_SELL_UNCONFIRMED_LENSES=true), cu verificare de specialist la fiecare comandă.' : 'Nu se vând până la confirmare.' }} Laboratorul trebuie să confirme intervalele și prețurile.</div>
     @endif
