@@ -94,3 +94,10 @@ php artisan db:seed --class='Database\Seeders\Demo\DemoSeeder'
 php artisan optoplus:import:woocommerce database/content/woocommerce/wc-product-export-2026-10-29.csv --commit
 php artisan serve                    # / site, /panou/autentificare — conturi demo în docs/DEMO.md
 ```
+
+## Sarcină deschisă: conectarea cu panoul VITIM AI
+
+La următoarea versiune a proiectului, leagă conectorul `app/Support/Vitim.php` de aplicație, după pașii din
+`docs/INTEGRARE-VITIM-AI.md`: configurare, rută, middleware, semnal orar, un test, apoi pachetul de actualizare.
+Fișierul este deja în depozit și nu face nimic până atunci. Respectă regulile despre datele personale din acel
+document. După lansare, șterge această secțiune.
